@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "sku": "CLT-001",
+    "name": "Áo thun Cotton Basic",
+    "price": 12.99,
+    "category": "clothing",
+    "stock": 120,
+    "img": "https://source.unsplash.com/collection/191484/300x300?shirt",
+    "description": "Áo thun cotton mềm mại, phù hợp mọi ngày"
+  },
+  {
+    "id": 2,
+    "sku": "CLT-002",
+    "name": "Quần Jeans Slim",
+    "price": 29.5,
+    "category": "clothing",
+    "stock": 60,
+    "img": "https://source.unsplash.com/collection/191484/300x300?jeans",
+    "description": "Quần jeans phong cách, cắt slim-fit"
+  },
+  {
+    "id": 3,
+    "sku": "SHO-001",
+    "name": "Sneakers Running",
+    "price": 59.0,
+    "category": "shoes",
+    "stock": 45,
+    "img": "https://source.unsplash.com/collection/190727/300x300?sneakers",
+    "description": "Giày sneakers êm ái cho chạy bộ và đi chơi"
+  },
+  {
+    "id": 4,
+    "sku": "SHO-002",
+    "name": "Sandals Mùa Hè",
+    "price": 19.99,
+    "category": "shoes",
+    "stock": 80,
+    "img": "https://source.unsplash.com/collection/190727/300x300?sandals",
+    "description": "Dép sandal thoáng mát cho mùa hè"
+  },
+  {
+    "id": 5,
+    "sku": "ACC-001",
+    "name": "Mũ Lưỡi Trai Classic",
+    "price": 9.5,
+    "category": "accessories",
+    "stock": 200,
+    "img": "https://source.unsplash.com/collection/190727/300x300?cap",
+    "description": "Mũ lưỡi trai thời trang, dễ phối đồ"
+  },
+  {
+    "id": 6,
+    "sku": "ACC-002",
+    "name": "Đồng hồ dây da",
+    "price": 79.0,
+    "category": "accessories",
+    "stock": 25,
+    "img": "https://source.unsplash.com/collection/190727/300x300?watch",
+    "description": "Đồng hồ thanh lịch phù hợp công sở"
+  },
+  {
+    "id": 7,
+    "sku": "BAG-001",
+    "name": "Túi Tote Canvas",
+    "price": 24.0,
+    "category": "bags",
+    "stock": 70,
+    "img": "https://source.unsplash.com/collection/190727/300x300?tote-bag",
+    "description": "Túi tote vải canvas bền và rộng rãi"
+  },
+  {
+    "id": 8,
+    "sku": "ACC-003",
+    "name": "Kính mát UV",
+    "price": 15.5,
+    "category": "accessories",
+    "stock": 90,
+    "img": "https://source.unsplash.com/collection/190727/300x300?sunglasses",
+    "description": "Kính mát chống tia UV, phong cách thời trang"
+  },
+  {
+    "id": 9,
+    "sku": "CLT-003",
+    "name": "Áo khoác Bomber",
+    "price": 49.99,
+    "category": "clothing",
+    "stock": 30,
+    "img": "https://source.unsplash.com/collection/191484/300x300?jacket",
+    "description": "Áo khoác bomber ấm áp, phong cách đường phố"
+  },
+  {
+    "id": 10,
+    "sku": "SALE-001",
+    "name": "Combo Giảm Giá mùa Hè",
+    "price": 39.99,
+    "category": "sale",
+    "stock": 15,
+    "img": "https://source.unsplash.com/collection/190727/300x300?sale",
+    "description": "Gói khuyến mãi gồm áo + quần với giá ưu đãi"
+  }
+]
