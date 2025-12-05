@@ -39,15 +39,34 @@ export default function ProductDetailModal({ open, loading, product, onClose, on
     return product.availableSizes ?? []
   }, [product, selectedColor])
 
-  // find matching variant from selected color+size
+  // find matching variant by color (variants contain sizes array)
   const selectedVariant = useMemo(() => {
     if (!product || !Array.isArray(product.variants)) return null
     return product.variants.find((v) => {
       const matchColor = !selectedColor || v.color === selectedColor || v.colorName === selectedColor || v.colorCode === selectedColor
-      const matchSize = !selectedSize || v.size === selectedSize || v.sizeName === selectedSize
-      return matchColor && matchSize
+      return matchColor
     })
-  }, [product, selectedColor, selectedSize])
+  }, [product, selectedColor])
+
+  // find specific size data within the variant's sizes array
+  const selectedSizeData = useMemo(() => {
+    if (!selectedVariant || !selectedSize) return null
+    if (Array.isArray(selectedVariant.sizes)) {
+      return selectedVariant.sizes.find((s) => s.size === selectedSize || s.sizeName === selectedSize)
+    }
+    // fallback: if variant has top-level size field (old structure)
+    if (selectedVariant.size === selectedSize || selectedVariant.sizeName === selectedSize) {
+      return selectedVariant
+    }
+    return null
+  }, [selectedVariant, selectedSize])
+
+  // calculate stock early (needed in effects below)
+  const totalStock = product?.totalStock ?? product?.stock ?? 0
+  // prefer size-specific stock, then variant stock, then total
+  const sizeStock = selectedSizeData?.stock ?? selectedSizeData?.quantity ?? selectedSizeData?.qty ?? null
+  const variantStock = selectedVariant?.stock ?? selectedVariant?.quantity ?? selectedVariant?.qty ?? null
+  const displayedStock = sizeStock != null ? sizeStock : (variantStock != null ? variantStock : totalStock)
 
   // prefer variant image when variant selected
   useEffect(() => {
@@ -69,7 +88,7 @@ export default function ProductDetailModal({ open, loading, product, onClose, on
     if (displayedStock != null && quantity > displayedStock) {
       setQuantity(displayedStock)
     }
-  }, [displayedStock])
+  }, [displayedStock, quantity])
 
   // build thumbnails from product + variants
   const thumbnails = useMemo(() => {
@@ -84,28 +103,32 @@ export default function ProductDetailModal({ open, loading, product, onClose, on
     return t.filter(Boolean)
   }, [product])
 
-  // price label: prefer variant price when selected
+  // price label: prefer size-specific price, then variant price, then product price
   const priceLabel = useMemo(() => {
     if (!product) return ''
-    const v = selectedVariant
-    const vPrice = v?.price ?? v?.retailPrice ?? v?.priceAmount
+    // try size-specific price first
+    const sizePrice = selectedSizeData?.finalPrice ?? selectedSizeData?.price ?? selectedSizeData?.retailPrice
+    if (sizePrice != null) return fmtPrice(sizePrice)
+    // fallback to variant price
+    const vPrice = selectedVariant?.price ?? selectedVariant?.retailPrice ?? selectedVariant?.priceAmount
     if (vPrice != null) return fmtPrice(vPrice)
-
+    // fallback to product price range
     if (product.minPrice != null && product.maxPrice != null) {
       if (product.minPrice === product.maxPrice) return fmtPrice(product.minPrice)
       return `${fmtPrice(product.minPrice)} - ${fmtPrice(product.maxPrice)}`
     }
     if (product._price) return fmtPrice(product._price)
     return ''
-  }, [product, selectedVariant])
-
-  const totalStock = product?.totalStock ?? product?.stock ?? 0
-  const variantStock = selectedVariant?.stock ?? selectedVariant?.quantity ?? selectedVariant?.qty ?? null
-  const displayedStock = variantStock != null ? variantStock : totalStock
+  }, [product, selectedVariant, selectedSizeData])
 
   function handleAddClick() {
     const v = selectedVariant
-    const price = v?.price ?? v?.retailPrice ?? v?.priceAmount ?? product?.price ?? product?._price ?? product?.minPrice ?? 0
+    // prefer size-specific price from selectedSizeData
+    const sizePrice = selectedSizeData?.finalPrice ?? selectedSizeData?.price ?? selectedSizeData?.retailPrice
+    const price = sizePrice ?? v?.price ?? v?.retailPrice ?? v?.priceAmount ?? product?.price ?? product?._price ?? product?.minPrice ?? 0
+    // get variant image or use main image
+    const variantImage = (Array.isArray(v?.images) && v.images.length > 0) ? (v.images[0]?.url ?? v.images[0]) : v?.image
+    const image = variantImage ?? mainImage ?? product?._image ?? product?.image
     const payload = {
       productId: product?._id ?? product?.id,
       variantId: v?._id ?? v?.id ?? v?.sku ?? null,
@@ -114,7 +137,8 @@ export default function ProductDetailModal({ open, loading, product, onClose, on
       size: selectedSize,
       quantity,
       price,
-      sku: v?.sku ?? v?.code ?? null,
+      sku: v?.sku ?? v?.code ?? selectedSizeData?.sku ?? null,
+      image,
     }
     onAdd && onAdd(product, payload)
   }
@@ -215,7 +239,7 @@ export default function ProductDetailModal({ open, loading, product, onClose, on
             </div>
 
             <div>
-              <Text type="secondary">Stock:</Text> <Text strong>{displayedStock}</Text>
+              <Text type="secondary">Tồn kho:</Text> <Text strong>{displayedStock}</Text>
             </div>
           </div>
 
